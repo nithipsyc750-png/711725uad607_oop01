@@ -1,29 +1,24 @@
 from abc import ABC, abstractmethod
 
+
 class Item(ABC):
-    def __init__(self, title, author):
+    def __init__(self, title):
         self.title = title
-        self.author = author
 
-    def __str__(self):
-        return self.describe()
+    @abstractmethod
+    def borrow(self):
+        pass
 
-    def __eq__(self, other):
-        if not isinstance(other, Item):
-            return NotImplemented
-
-        if type(self) is not type(other):
-            return False
-
-        return (
-            self.title == other.title
-            and self.author == other.author
-        )
+    @abstractmethod
+    def give_back(self):
+        pass
 
     @abstractmethod
     def describe(self):
         pass
 
-    @abstractmethod
     def loan_days(self):
-        pass
+        return 14
+
+    def __str__(self):
+        return self.describe()
